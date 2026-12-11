@@ -7,6 +7,10 @@ const {
   getInterview,
 } = require("../controller/interviewcontroller.js");
 
+const { protect } = require("../middleware/auth.js");
+
+router.use(protect); // login pannavanga mattum
+
 // Routes for Interview
 router.post("/start", startInterview);
 router.post("/submit", submitAnswer);
